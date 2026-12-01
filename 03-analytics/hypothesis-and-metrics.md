@@ -1,17 +1,47 @@
-# Hypothesis & Success Metrics
+# Hypothesis & Success Metrics (Module 3)
 
-> **Module 3 · ★ Deliverable 3.** Repo file `03-analytics/hypothesis-and-metrics.md` — part of your submission.
-> Do the lab in the **Module 3 · Exercise Guide** (linked from the Module 3 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It feeds the **Problem, Value & Hypothesis** slide of your Module 6 final deck.
+## Pre-work · Hypothesis check
+- **Role , who you are solving for (from M2):** A delivery driver running 40-plus stops a day, often one-handed at a doorstep and sometimes without signal.
+- **Goal , what this user is ultimately trying to achieve:** To close each stop quickly and keep the route intact from the first stop to the last.
+- **Friction / moment of misery , the specific pain blocking their goal:** Marking a stop delivered takes three taps across three screens, "in the rain, at a doorstep, with a package in one hand," so Diego texts his dispatcher instead (UXR-01, BUG-2055). Behind that, crashes on long routes and blank offline stop lists have pushed 5 of 7 drivers in the focus group to carry paper manifests (UXR-03, UXR-06, UXR-12).
+- **Current workaround , the external tool or manual process they rely on (M2):** Texting the dispatcher instead of marking stops delivered, carrying a paper manifest as a crash backup, screenshotting the route every morning for dead zones, and calling the office to have stops read out when the app loses the route.
+- **Problem Hook , your one-sentence framing of the business crisis (M1):** We must protect the estimated 30% of enterprise renewals at risk by fixing the core-workflow failures that push frontline drivers onto texts, paper and screenshots, because every workaround is a vote against renewal.
+- **Value Proposition , the outcome your initiative promised to deliver (M1):** For frontline delivery drivers, we will give them a fast lane for the handful of tasks they do every day, so they can act in seconds, not screens, while the full suite stays available for the people who need it, because renewals are decided by frontline sentiment, and rivals may already be inside our accounts
 
-## Finalized product hypothesis
+## Read your data snapshots
+- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** _(not filled in)_
+- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:** _(not filled in)_
+- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:** _(not filled in)_
+- **Does the low adoption confirm your persona is burdened by tools they don’t use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:** Partly. Drivers use three core features heavily (Live Dispatch Board 88%, Route Optimizer 72%, Compliance Checklist 64%) and everything else under 25%, which fits the research that core actions are buried under features drivers never touch (UXR-11, BUG-2079). AI Predictive ETAs, a headline investment, reaches only 11% of drivers. The 42% scheduling gap belongs to coordinators, not my driver persona, so it doesn't match my M2 moment of misery, which is completing a stop, not scheduling shifts. The pivot check is the bigger signal: drivers are highly active in the Compliance Checklist (64%), a feature flagged as high-friction. So the frustration may sit inside the core tools people are forced to use, not in the unused extras. Coordinators use it even more (77%), and I'll check Snapshot 2 to see whether compliance is where the real pain sits.
+- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:** No. My M2 persona is a driver, and this snapshot only measures coordinators, so it doesn't confirm the driver's hack of texting dispatch instead of using the three-screen "Mark delivered." Coordinators spend 45.3 minutes on a workflow benchmarked at 15.5, roughly the 31 minutes of daily time lost to workarounds.
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+Pivot check: the main bottleneck isn't where my driver struggles, so I reviewed every workflow step. Route assignment is 4.2 minutes over benchmark, the Velocity pilot's target and the closest match to the re-routing scenario in my M1 hook, but it's the smaller problem. Shift handoff (+6.8 minutes) and the daily report (+6.7 minutes) are bigger, yet they come after the drop-off, so they're symptoms rather than the cause. The data point that drives the workaround is Log Compliance Checks: 14.6 minutes against a 3-minute benchmark, nearly five times longer, and only 48% of coordinators get that far. After it, 31% reach handoff and 18% file the report, which suggests the rest of the shift is finished outside the tool. I'm moving my persona to the coordinator, with compliance logging as the moment of misery and the driver as a secondary persona.
+- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona’s friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:** Coordinators × Compliance (2.2) maps most directly to my persona's friction, matching Snapshot 2's 14.6-minute compliance checks. Pivot check: my M2 driver rates Core Dispatch 4.3, confirming the move to the coordinator. The red cells score lower but cover features the frontline barely uses; compliance is low satisfaction on a tool 77% of coordinators use daily. The NPS collapse from +18 to −12, and 4 of 5 churned accounts citing complexity, justify the urgency of my hook.
 
-## Success metrics
+## Step 3 · Craft your hypothesis
+- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** "We keep a WhatsApp group as the real system." (UXR-02). "I can't trust the board." (UXR-09). The research calls this role dispatcher; the data calls it coordinator.
+- **Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:** Compliance checks take 14.6 minutes against a 3-minute benchmark, only 48% of coordinators get that far, and Compliance CSAT is 2.2. Coordinator NPS fell from +18 to −12.
+- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** A frontline dispatch coordinator who assigns routes, logs compliance and hands off shifts. Goal: close the shift, fully compliant, without leaving RouteLogic. Friction: compliance logging takes nearly five times the benchmark, so most coordinators abandon the workflow.
+- **Problem you are solving , one sentence describing the specific friction this initiative removes:** Compliance logging takes 14.6 minutes against a 3-minute benchmark, pushing coordinators to finish their shift outside RouteLogic.
+- **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** Coordinators complete their daily workflow in the tool, cutting the 31 minutes lost to workarounds each day and reducing the complexity-driven churn cited by 4 of 5 churned accounts.
+- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** In-tool compliance completion rises from 48% to 70%, with logging time down from 14.6 to 6 minutes or less.
+- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Compliance record completeness and manager Compliance CSAT (3.9) must not drop.
+- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** An 8-week pilot with 3 to 5 accounts. Scale if both targets are hit with the guardrail held; pivot if time drops but completion doesn't; kill if neither moves.
+- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** Based on coordinators working around RouteLogic and compliance checks taking five times longer than they should, I believe that a faster compliance flow for frontline dispatch coordinators will keep their work inside RouteLogic and reduce churn, as measured by a 46% increase in in-tool compliance completion. I will protect compliance record accuracy and will make a go/no-go decision after an 8-week pilot.
 
-| Metric | Type | Target | Why it matters |
-|---|---|---|---|
-| _North-star_ | | _____ | _____ |
-| _Leading indicator_ | | _____ | _____ |
-| _Guardrail_ | | _____ | _____ |
+---------------------------------------------------------------------
+
+DESIGN-FOCUSED INTERVENTION
+A) Redesign compliance logging as a single, fast flow:
+1. Single-screen checklist: every check on one screen, so coordinators see the whole task and can't lose their place.
+2. Pre-filled answers: checks start with the likely answer, such as last shift's value, so coordinators only change what's different.
+3. One-tap confirmation: one action submits the whole checklist, so finishing in the tool is faster than putting it off.
+
+B) Protected by two guardrails:
+1. Pre-filled answers are visibly marked until checked, so nothing is confirmed blindly.
+2. Each check records who confirmed it and when, so the audit trail managers rely on stays intact.
+
+C) POTENTIAL DESIGN OPPORTUNITY
+How might we make compliance logging fast enough that coordinators finish it in RouteLogic, without weakening the records managers depend on?
+WHY
+Compliance is the one task coordinators use every day (77% adoption) and rate lowest (CSAT 2.2). Fixing it closes the biggest time gap in their workflow (11.6 minutes a day), turns RouteLogic back into the place where the shift actually gets done, and gives coordinators a visible reason to trust the product again.
