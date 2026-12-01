@@ -1,8 +1,10 @@
-# RouteLogic: Strategic Discovery Map
+# Strategic Discovery Map: RouteLogic Velocity
 
-> **Takeaway:** Trust in the core loop decides renewal, not features.
+> **Module 1 · Exercise 1.** Repo file `strategic-map.md`. Built from [`problem-hook.md`](problem-hook.md), grounded in the RouteLogic research notes (UXR-01 to UXR-12) and bug reports (BUG-2031 to BUG-2090).
 
-This map traces one business outcome to four opportunity areas. For each area it lists the riskiest assumptions to test first and one discovery question, with the method for answering it. It is synthesized from 12 user research notes (UXR-01 to UXR-12) and 10 bug reports (BUG-2031 to BUG-2090). It contains no solutions or roadmap on purpose.
+> **Takeaway:** Velocity's urgency is real; its persona and its 30% are still unproven.
+
+The map runs from one business outcome, through the opportunities the problem hook claims, to the riskiest assumptions behind each and the discovery work that would prove or kill them. It holds no solutions or roadmap on purpose: Velocity is the bet being tested, not a given.
 
 ---
 
@@ -10,115 +12,127 @@ This map traces one business outcome to four opportunity areas. For each area it
 
 ```mermaid
 flowchart TD
-    O["<b>Outcome: protect enterprise renewal</b><br/>by making the daily driver loop something users trust over their workarounds"]
+    O["<b>Outcome</b><br/>Protect enterprise renewals (est. 30% at risk) by making RouteLogic the system coordinators work in, not around"]
 
-    O --> A["<b>Drivers can trust the app to hold their route</b><br/>Evidence: strong"]
-    O --> B["<b>Driver and dispatch see the same truth, live</b><br/>Evidence: strong"]
-    O --> C["<b>Core actions take seconds, not screens</b><br/>Evidence: strong"]
-    O --> D["<b>Routes reflect the ground drivers know</b><br/>Evidence: thin"]
+    O --> P1["<b>1. Daily disruptions handled in seconds</b><br/>Evidence: medium"]
+    O --> P2["<b>2. Work happens inside RouteLogic</b><br/>Evidence: strong"]
+    O --> P3["<b>3. Frontline sentiment seen before renewal</b><br/>Evidence: thin"]
+    O --> P4["<b>4. Complexity stops growing each release</b><br/>Evidence: medium"]
 
-    A --> A1["Assumption: paper manifests signal failure, not habit"]
-    A --> A2["Assumption: offline failure is a rural problem only"]
-    A1 --> AQ["Q: What would make a driver leave the paper at home?"]
-    A2 --> AQ
+    P1 --> A1a["Re-routing is slow because of screens, not data lag"]
+    P1 --> A1b["Coordinators share the same handful of daily tasks"]
+    A1a --> Q1["Q: Where do the minutes go in a 7 AM re-route?"]
+    A1b --> Q1
 
-    B --> B1["Assumption: WhatsApp is a workaround for lag, not a preference"]
-    B --> B2["Assumption: lag breaks trust more than missing context"]
-    B1 --> BQ["Q: What does WhatsApp give dispatchers that the board doesn't?"]
-    B2 --> BQ
+    P2 --> A2a["Spreadsheets and WhatsApp are workarounds, not preferences"]
+    P2 --> A2b["Faster workflows bring the work back in-product"]
+    A2a --> Q2["Q: What do the workarounds give that RouteLogic doesn't?"]
+    A2b --> Q2
 
-    C --> C1["Assumption: the core 5% is the same across fleets"]
-    C --> C2["Assumption: bloat comes from admin requests, not driver needs"]
-    C1 --> CQ["Q: Which 5% do frontline users actually use, and in what order?"]
-    C2 --> CQ
+    P3 --> A3a["Usability, not price, drives the renewal risk"]
+    P3 --> A3b["Rivals are already inside our accounts"]
+    A3a --> Q3["Q: Why do at-risk accounts say they're at risk?"]
+    A3b --> Q3
 
-    D --> D1["Assumption: overrides hold local knowledge worth capturing"]
-    D --> D2["Assumption: high override rates hold across fleets"]
-    D1 --> DQ["Q: How often, and why, do drivers override the route?"]
-    D2 --> DQ
+    P4 --> A4a["A fast lane can coexist with the full suite"]
+    P4 --> A4b["Admins will accept less in the frontline view"]
+    A4a --> Q4["Q: Can one product serve buyer and frontline without splitting?"]
+    A4b --> Q4
+
+    X["<b>Core tension</b><br/>Coordinator in the hook, or driver in the research?"]
+    X -.-> P1
+    X -.-> P2
 
     classDef outcome fill:#F9D9C4,stroke:#C0703F,color:#000
     classDef opp fill:#D6E6F7,stroke:#4A7BB7,color:#000
     classDef assume fill:#FFF3B8,stroke:#C9A700,color:#000
     classDef question fill:#FFFFFF,stroke:#888888,color:#000
+    classDef tension fill:#F8D4DE,stroke:#B5476B,color:#000
     class O outcome
-    class A,B,C,D opp
-    class A1,A2,B1,B2,C1,C2,D1,D2 assume
-    class AQ,BQ,CQ,DQ question
+    class P1,P2,P3,P4 opp
+    class A1a,A1b,A2a,A2b,A3a,A3b,A4a,A4b assume
+    class Q1,Q2,Q3,Q4 question
+    class X tension
 ```
 
 ---
 
 ## Outcome
 
-**Protect enterprise renewal** by making the daily driver loop something users trust more than their workarounds (WhatsApp groups, paper manifests, screenshots, texting dispatch).
+**Protect enterprise renewals** (an estimated 30% at risk) by making RouteLogic the system frontline teams work *in*, not the one they feed after working *around* it.
 
-## Opportunity areas
+## Core tension ⚠️
 
-### 1. Drivers can trust the app to hold their route
-
-- **Evidence:** strong · BUG-2031, BUG-2050, BUG-2061 · UXR-03, UXR-06, UXR-07, UXR-12
-- **Riskiest assumptions**
-  - Paper manifests signal failure, not habit: fix reliability and they disappear.
-  - Offline failure is a rural problem only, not a wider signal-gap issue in cities.
-- **Discovery question:** What would make a driver leave the paper at home?
-- **Method:** Diary study + crash and offline telemetry by route type.
-
-### 2. Driver and dispatch see the same truth, live
-
-- **Evidence:** strong · BUG-2044, BUG-2072 · UXR-02, UXR-09
-- **Riskiest assumptions**
-  - WhatsApp is a workaround for lag, not a channel dispatchers would keep anyway.
-  - Lag breaks trust more than missing context in the updates themselves.
-- **Discovery question:** What does WhatsApp give dispatchers that the board doesn't?
-- **Method:** Shadow-channel audit with 3 to 5 dispatch teams.
-
-### 3. Core actions take seconds, not screens
-
-- **Evidence:** strong · BUG-2055, BUG-2079 · UXR-01, UXR-04, UXR-08, UXR-11, UXR-12 (focus group)
-- **Riskiest assumptions**
-  - The "core 5%" is the same across fleets, so one lean home screen fits all.
-  - Feature bloat is driven by enterprise admin requests, not driver needs.
-- **Discovery question:** Which 5% do frontline users actually use, and in what order?
-- **Method:** Usage analytics + doorstep contextual inquiry.
-
-### 4. Routes reflect the ground drivers know
-
-- **Evidence:** thin · BUG-2068 · UXR-05
-- **Riskiest assumptions**
-  - Driver overrides hold local knowledge worth capturing, not just personal habit.
-  - High override rates hold across fleets, not one driver's frustration.
-- **Discovery question:** How often, and why, do drivers override the route?
-- **Method:** Override logging + ride-alongs on urban and rural routes.
+**Who is Velocity for?** The problem hook follows a dispatch coordinator; most of the research speaks for drivers (UXR-01, 03, 05, 06, 11, 12). Opportunities 1 and 2 change shape depending on the answer, so settle this before any other discovery.
 
 ---
 
-## Evidence gaps across the map
+## Opportunities
+
+### 1. Coordinators handle daily disruptions in seconds, not screens
+
+- **Source in hook:** moment of misery (7 AM re-route takes several screens).
+- **Evidence:** medium · UXR-02, UXR-08 · BUG-2044, BUG-2079 · the hook's own scenario is stated as belief, not observed.
+- **Riskiest assumptions**
+  - Re-routing is slow because of screen count, not because of data lag (BUG-2044: 8 to 15 min propagation).
+  - Coordinators across accounts share the same handful of daily tasks.
+- **Discovery question:** Where do the minutes actually go in a 7 AM re-route?
+- **Method:** Contextual inquiry at 3 to 5 dispatch desks during morning peak + task timing from product analytics.
+
+### 2. Work happens inside RouteLogic, not around it
+
+- **Source in hook:** "a system of record they feed, not a system that helps them work."
+- **Evidence:** strong · UXR-02, UXR-09, UXR-12 · BUG-2044, BUG-2072.
+- **Riskiest assumptions**
+  - Spreadsheets and WhatsApp are workarounds for product failures, not channels teams prefer anyway.
+  - Faster core workflows are enough to bring the work back in-product.
+- **Discovery question:** What do the workarounds give teams that RouteLogic doesn't?
+- **Method:** Shadow-channel audit (what flows through WhatsApp and spreadsheets, and why) + spreadsheet export rates by account.
+
+### 3. Frontline sentiment is visible before renewal
+
+- **Source in hook:** "renewals are decided by frontline sentiment, and rivals may already be inside our accounts."
+- **Evidence:** thin · UXR-04, UXR-10 only · the 30% figure is an estimate.
+- **Riskiest assumptions**
+  - Usability, not price or contract terms, drives the renewal risk.
+  - Rivals are already being trialled inside our accounts.
+- **Discovery question:** Why do at-risk accounts say they're at risk?
+- **Method:** Renewal-risk review with account managers + churn and downgrade interviews with economic buyers.
+
+### 4. Complexity stops growing with every release
+
+- **Source in hook:** "each new feature added to defend accounts deepens the complexity driving them away."
+- **Evidence:** medium · UXR-04, UXR-11 · BUG-2079.
+- **Riskiest assumptions**
+  - A fast lane can coexist with the full suite without becoming one more layer.
+  - Admins and buyers will accept less in the frontline view.
+- **Discovery question:** Can one product serve the buyer and the frontline without splitting in two?
+- **Method:** Feature usage analysis by role + buyer interviews on what they would trade away.
+
+---
+
+## Assumption priority
+
+Ranked by how much the hook depends on each assumption and how little evidence supports it today. Test from the top.
+
+| # | Assumption | Importance | Evidence today | Test first? |
+|---|---|---|---|---|
+| 1 | Coordinators, not drivers, are the users who decide renewal | High | Weak | Yes |
+| 2 | Usability, not price, drives the renewal risk | High | Weak | Yes |
+| 3 | Re-routing is slow because of screens, not data lag | High | Mixed | Yes |
+| 4 | Workarounds are product failures, not preferences | High | Medium | Next |
+| 5 | Coordinators share the same daily tasks | Medium | Weak | Next |
+| 6 | A fast lane can coexist with the full suite | Medium | Weak | Later |
+| 7 | Rivals are already inside our accounts | Medium | Weak | Later |
+| 8 | Admins will accept less in the frontline view | Medium | None | Later |
+
+---
+
+## Evidence gaps
 
 | Gap | Why it matters |
-| --- | --- |
-| Renewal risk rests on 2 voices (UXR-04, UXR-10) | The commercial case is credible but unquantified; churn drivers are unknown. |
-| Half the sources are drivers | Admins and economic buyers, who sign renewals, are underrepresented. |
-| Bug severity may not track user impact | BUG-2068 and BUG-2079 (Medium) and BUG-2090 (Low) describe daily, universal friction. |
-
-## Open question
-
-**Which outcome should anchor this map?**
-Working assumption: *enterprise renewal* (over driver adoption). Anchoring on driver adoption instead would pull onboarding and feature bloat higher.
-
----
-
-## Source index
-
-| ID | Summary | Severity |
-| --- | --- | --- |
-| BUG-2031 | Crash on Android 12/13 with 40+ stops; remaining route lost | Critical |
-| BUG-2044 | Reassignments take 8 to 15 min to reach drivers; no push | Critical |
-| BUG-2050 | Offline mode doesn't cache stop list | High |
-| BUG-2055 | Mark delivered needs 3 taps across 3 screens | High |
-| BUG-2061 | POD photo upload fails silently on weak signal (~35%) | High |
-| BUG-2068 | Optimization ignores closures and access constraints | Medium |
-| BUG-2072 | Driver status lags 20 to 60 min on dispatch dashboard | Medium |
-| BUG-2079 | Core actions buried 2 to 3 levels deep | Medium |
-| BUG-2085 | GPS drift up to 200m in dense urban areas | Low |
-| BUG-2090 | Onboarding tutorial can't be reopened | Low |
+|---|---|
+| The 30% renewal-risk figure is an estimate | The hook's urgency rests on it; needs account-level renewal data |
+| The moment of misery is stated as belief | Needs observation or a direct quote (UXR-02 is the closest) |
+| Coordinators are thinly represented in research | The hook's persona has the least direct evidence |
+| Renewal risk rests on 2 voices (UXR-04, UXR-10) | Buyers who sign renewals are underrepresented |
